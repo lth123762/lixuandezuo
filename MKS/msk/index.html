@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马克思主义基本原理 - 学习园地</title>
+    <!-- 引入外部样式库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <!-- 自定义样式 -->
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f8f5f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #c92a2a !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+        }
+
+        .nav-link:hover {
+            color: #f8f9fa80 !important;
+            transition: all 0.3s ease;
+        }
+
+        /* 头部横幅 */
+        .header-banner {
+            background: linear-gradient(rgba(201, 42, 42, 0.8), rgba(201, 42, 42, 0.9)), 
+                        url('https://img.zcool.cn/community/016f9158ef8966a8012060c814f2e53.jpg') center/cover no-repeat;
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .header-banner h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header-banner p {
+            font-size: 1.2rem;
+            max-width: 800px;
+        }
+
+        /* 核心理论板块 */
+        .theory-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #c92a2a;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #c92a2a;
+            margin: 15px auto;
+        }
+
+        .theory-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .theory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .theory-card i {
+            font-size: 2.5rem;
+            color: #c92a2a;
+            margin-bottom: 20px;
+        }
+
+        .theory-card h3 {
+            font-size: 1.5rem;
+            color: #212529;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .theory-card p {
+            color: #6c757d;
+            line-height: 1.8;
+        }
+
+        /* 名言板块 */
+        .quote-section {
+            background-color: #212529;
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .quote-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-content i {
+            font-size: 2rem;
+            color: #c92a2a;
+            margin-bottom: 20px;
+        }
+
+        .quote-content p {
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .quote-content span {
+            color: #adb5bd;
+            font-size: 1.1rem;
+        }
+
+        /* 学习资源板块 */
+        .resource-section {
+            padding: 80px 0;
+        }
+
+        .resource-card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            border-color: #c92a2a;
+        }
+
+        .resource-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .resource-card .card-body {
+            padding: 20px;
+        }
+
+        .resource-card .card-title {
+            color: #c92a2a;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .resource-card .card-text {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .resource-card .btn {
+            background-color: #c92a2a;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .resource-card .btn:hover {
+            background-color: #a51e1e;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: #c92a2a;
+            color: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .header-banner h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .quote-content p {
+                font-size: 1.2rem;
+            }
+
+            .theory-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-banner {
+                height: 40vh;
+            }
+
+            .header-banner h1 {
+                font-size: 2rem;
+            }
+
+            .resource-card .card-img-top {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href=" ">
+                <i class="fa fa-book mr-2"></i>马原学习园地
+            </a >
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">首页</a >
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#theory">核心理论</a >
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quote">经典名言</a >
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resource">学习资源</a >
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">关于我们</a >
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <header id="home" class="header-banner mt-5">
+        <h1>马克思主义基本原理</h1>
+        <p>马克思主义基本原理是关于自然、社会和思维发展一般规律的科学，是无产阶级科学的世界观和方法论，是指导我们认识世界和改造世界的强大思想武器。</p >
+    </header>
+
+    <!-- 核心理论板块 -->
+    <section id="theory" class="theory-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>核心理论体系</h2>
+            </div>
+            <div class="row">
+                <!-- 辩证唯物主义 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-compass"></i>
+                        <h3>辩证唯物主义</h3>
+                        <p>辩证唯物主义认为世界的本原是物质，物质决定意识，意识对物质具有能动反作用。它用联系、发展、全面的观点看问题，揭示了事物发展的根本原因在于事物内部的矛盾性。</p >
+                    </div>
+                </div>
+                <!-- 历史唯物主义 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-history"></i>
+                        <h3>历史唯物主义</h3>
+                        <p>历史唯物主义揭示了人类社会发展的一般规律，认为社会存在决定社会意识，生产力决定生产关系，经济基础决定上层建筑，人民群众是历史的创造者。</p >
+                    </div>
+                </div>
+                <!-- 马克思主义政治经济学 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-balance-scale"></i>
+                        <h3>马克思主义政治经济学</h3>
+                        <p>以剩余价值理论为核心，揭示了资本主义生产方式的内在矛盾和运行规律，阐明了资本主义剥削的本质，论证了资本主义必然灭亡和社会主义必然胜利的历史趋势。</p >
+                    </div>
+                </div>
+                <!-- 科学社会主义 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-flag"></i>
+                        <h3>科学社会主义</h3>
+                        <p>科学社会主义阐明了无产阶级解放斗争的性质、条件和一般目的，指出无产阶级是资本主义的掘墓人和社会主义的建设者，无产阶级专政是实现共产主义的必由之路。</p >
+                    </div>
+                </div>
+                <!-- 实践与认识 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-hand-paper-o"></i>
+                        <h3>实践与认识</h3>
+                        <p>实践是认识的来源、动力、目的和检验真理的唯一标准。认识是一个从感性认识到理性认识，再从理性认识到实践的反复循环和无限发展的过程。</p >
+                    </div>
+                </div>
+                <!-- 矛盾分析法 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="theory-card">
+                        <i class="fa fa-exchange"></i>
+                        <h3>矛盾分析法</h3>
+                        <p>矛盾是事物发展的根本动力，包含矛盾的普遍性与特殊性、主要矛盾与次要矛盾、矛盾的主要方面与次要方面等核心内容，是分析和解决问题的根本方法。</p >
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 经典名言板块 -->
+    <section id="quote" class="quote-section">
+        <div class="container">
+            <div class="quote-content">
+                <i class="fa fa-quote-left"></i>
+                <p>哲学家们只是用不同的方式解释世界，而问题在于改变世界。</p >
+                <span>——卡尔·马克思《关于费尔巴哈的提纲》</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习资源板块 -->
+    <section id="resource" class="resource-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>学习资源推荐</h2>
+            </div>
+            <div class="row g-4">
+                <!-- 资本论 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card resource-card">
+                        < img src= "img/ZBL.jpg">
+                        <div class="card-body">
+                            <h5 class="card-title">《资本论》</h5>
+                            <p class="card-text">马克思的经典著作，揭示了资本主义经济运动规律，是马克思主义政治经济学的集大成之作。</p >
+                            <a href="#" class="btn">在线阅读</a >
+                        </div>
+                    </div>
+                </div>
+                <!-- 马克思主义基本原理概论 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card resource-card">
+                        < img src="img/MKS.jpg">
+                        <div class="card-body">
+                            <h5 class="card-title">《马克思主义基本原理概论》</h5>
+                            <p class="card-text">高校思想政治理论课核心教材，系统阐述马克思主义的基本原理和方法论。</p >
+                            <a href="#" class="btn">教材下载</a >
+                        </div>
+                    </div>
+                </div>
+                <!-- 共产党宣言 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card resource-card">
+                        < img src="img/GCD.jpg">
+                        <div class="card-body">
+                            <h5 class="card-title">《共产党宣言》</h5>
+                            <p class="card-text">马克思和恩格斯合著的纲领性文献，标志着马克思主义的诞生，阐述了科学社会主义的基本原理。</p >
+                            <a href="#" class="btn">原文精读</a >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer id="about">
+        <div class="container">
+            <p>© 2025 马克思主义基本原理学习园地 | 以马克思主义为指导，不忘初心，砥砺前行</p >
+            <p class="mt-2"><i class="fa fa-envelope-o mr-2"></i>contact@mayuan-study.com</p >
+        </div>
+    </footer>
+
+    <!-- 引入JS文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 平滑滚动脚本 -->
+    <script>
+        // 实现导航栏点击平滑滚动
+        document.querySelectorAll('a.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70, // 减去导航栏高度
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = '#a51e1e !important';
+            } else {
+                navbar.style.backgroundColor = '#c92a2a !important';
+            }
+        });
+    </script>
+</body>
+</html>
